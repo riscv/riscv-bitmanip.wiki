@@ -1,19 +1,72 @@
-**Welcome to the xbitmanip wiki!** This is where we collect feedback to individual instructions. Please feel free to add remarks and notes to the pages describing the individual instructions as you see fit, but be conservative when it comes to editing other peoples remarks. Clifford might do some "wiki gardening" when moving remarks to the main document itself. Please do not add additional pages and/or instructions without discussion on the workgroup mailing list.
 
-Discussion of individual instructions:
+TODOs for RISC-V BitManip v0.93:
+================================
 
-- [Bit count (clz, ctz, pcnt)](bitcnt)
-- [And-with-complement (andc)](andc)
-- [Shift ones (slo, sloi, sro, sroi)](shiftones)
-- [Rotate shift (rol, ror, rori)](rotate)
-- [Generalized Reverse (grev, grevi)](grev)
-- [Generalized Shuffle (shfl, unshfl, shfli, unshfli)](shuffle)
-- [Bit Extract/Deposit (bext, bdep)](bextdep)
-- [Bit fields (bfext, clri, maki, bfxp)](bitfields)
-- [Conditional mix/move (cmix, cmov, cseln, cselz, mvnez, mveqz)](cmovmix)
-- [Min/max instructions (min, max, minu, maxu)](minmax)
-- [Carry-less multiply (clmul, clmulh)](clmul)
-- [CRC (crc32[whb], crc32c[whb])](crc)
-- [Bit-matrix operations (bmatxor, bmator, bitmatflip)](bitmat)
-- [Funnel shift (fsl, fsr)](funnel)
-- [Compressed instructions](compr)
+Should we rename cmov/cmix to mux/mix?
+--------------------------------------
+
+-> Discuss on mailing list
+
+Should there be a [un]shfliw instruction?
+-----------------------------------------
+
+-> Discuss on mailing list
+
+Add more example applications
+-----------------------------
+
+(some of those are already in the doc)
+
+clz, ctz, pcnt:
+- FP emulation
+- Hamming distance, parity
+
+And-with-complement (andc):
+- MIX pattern
+- applying masks
+- And-inverter-graph evaluation
+- SHA-2 (1x in each round, &#x2248; 3% of operations)
+- SHA-3 (25x in each round, &#x2248; 15% of operations)
+
+Shift-ones:
+- (dyn) mask generation
+
+Generalized Reverse (grev, grevi):
+- bit permutation
+- endian-swapping (e.g. for big-endian)
+- bit reversal (e.g. for FFT)
+- bitboards (e.g. for chess engines)
+
+Generalized Shuffle (shfl, unshfl, shfli, unshfli):
+- bit permutation
+- LUT input permutations
+- bitboards (e.g. chess engines)
+
+Bit Extract/Deposit (bext, bdep):
+- maybe google more examples using x86 pext/pdep
+
+Min/max instructions (min, max, minu, maxu):
+- branchless code
+- saturated arithmetic
+- absolute value
+
+Carry-less multiply (clmul, clmulh):
+- CRC and CRC-like ("industry") algorithms
+- Hashing, PRNG
+- Gray decode
+
+Bit-matrix operations (bmatxor, bmator, bitmatflip):
+- bit permutation (within bytes)
+- byte permutation
+- bit duplication (within bytes)
+- byte duplication
+- many xor / many or (think "vector lite")
+- full NxM bit matrix multiply (using many 8x8 ops)
+- searching (finding zero bytes in 8-byte chunk)
+- linear algebra in GF(2)
+- arithmetic in GF(2<sup>k</sup>) with k &le; 8
+
+Funnel shift (fsl, fsr, fsri):
+- mask generation
+- bit/byte permutations on &gt;XLEN blocks
+- consuming a non-byte-aligned bit-stream of variable-length words
