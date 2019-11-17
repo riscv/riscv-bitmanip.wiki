@@ -5,6 +5,8 @@ TODOs for RISC-V BitManip v0.93:
 Should we rename cmov/cmix to mux/mix?
 --------------------------------------
 
+Other suggestion for new name: `select` and `bitsel` or `bselect`
+
 -> Discuss on mailing list
 
 Should there be a [un]shfliw instruction?
