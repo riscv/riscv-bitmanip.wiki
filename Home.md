@@ -12,6 +12,20 @@ Should there be a [un]shfliw instruction?
 
 -> Discuss on mailing list
 
+More pointer arithmetic instructions
+------------------------------------
+
+In response to a request by a member of this task group: Add `SH1ADD`, `SH2ADD`, `SH3ADD`, `SH4ADD`, `SH1ADDU.W`, `SH2ADDU.W`, `SH3ADDU.W`, and `SH4ADDU.W` instructions with the following semantic.
+
+```
+SHnADD    RD, RS1, RS2     :=     RD = (RS1 << n) + RS2
+SHnADDU.W RD, RS1, RS2     :=     RD = ((RS1 & 0xFFFFFFFF) << n) + RS2
+```
+
+We might also want to create a new Zba (address) category for those 8 instructions and `ADD[I]WU`, `SUBWU`, `ADDU.W`, `SUBU.W`, and `SLLIU.W`.
+
+-> Discuss on mailing list
+
 Add more example applications
 -----------------------------
 
