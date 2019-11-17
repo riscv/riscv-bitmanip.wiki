@@ -28,6 +28,13 @@ We might also want to create a new Zba (address) category for those 8 instructio
 
 -> Discuss on mailing list
 
+Move shift-one instructions from Zbb to Zbp
+-------------------------------------------
+
+People have raised concerns about shift-ones not being common enough to justify an inclusion in Zbb.
+
+-> Discuss on mailing list
+
 Add more example applications
 -----------------------------
 
