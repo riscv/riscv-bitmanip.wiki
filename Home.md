@@ -22,6 +22,8 @@ SHnADD    RD, RS1, RS2     :=     RD = (RS1 << n) + RS2
 SHnADDU.W RD, RS1, RS2     :=     RD = ((RS1 & 0xFFFFFFFF) << n) + RS2
 ```
 
+These instructions only replace two other instructions each (`SLLI + C.ADD` or `SLLIU.W + C.ADD`), but these are extremely common operations for pointer arithmetic, so it might be worth having the extra instructions.
+
 We might also want to create a new Zba (address) category for those 8 instructions and `ADD[I]WU`, `SUBWU`, `ADDU.W`, `SUBU.W`, and `SLLIU.W`.
 
 -> Discuss on mailing list
