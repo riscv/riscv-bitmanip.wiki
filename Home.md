@@ -9,11 +9,6 @@ Other suggestion for new name: `select` and `bitsel` or `bselect`
 
 -> Discuss on mailing list
 
-Should there be a [un]shfliw instruction?
------------------------------------------
-
--> Discuss on mailing list
-
 More pointer arithmetic instructions
 ------------------------------------
 
