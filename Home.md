@@ -12,7 +12,7 @@ Other suggestion for new name: `select` and `bitsel` or `bselect`
 More pointer arithmetic instructions
 ------------------------------------
 
-In response to a request by a member of this task group: Add `SH1ADD`, `SH2ADD`, `SH3ADD`, `SH4ADD`, `SH1ADDU.W`, `SH2ADDU.W`, `SH3ADDU.W`, and `SH4ADDU.W` instructions with the following semantic.
+In response to a request by a member of this task group: Add `SH1ADD`, `SH2ADD`, `SH3ADD`, ~~`SH4ADD`~~, `SH1ADDU.W`, `SH2ADDU.W`, `SH3ADDU.W`, and ~~`SH4ADDU.W`~~ instructions with the following semantic.
 
 ```
 SHnADD    RD, RS1, RS2     :=     RD = (RS1 << n) + RS2
